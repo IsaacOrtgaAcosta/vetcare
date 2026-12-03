@@ -5,7 +5,7 @@ public class Main {
     public static void main(String[] args) {
         String petName = "Olivia";
         double petWeightKg = 19.5;
-        VaccinationStatus vaccinationStatus = VaccinationStatus.UNKNOWN;
+        VaccinationStatus vaccinationStatus = VaccinationStatus.OVERDUE;
         Pet olivia = new Pet(petName, petWeightKg, vaccinationStatus);
         Pet gilberto = new Pet("Gilberto", 7.0, VaccinationStatus.UNKNOWN);
 
@@ -13,14 +13,10 @@ public class Main {
         pets.add(olivia);
         pets.add(gilberto);
 
-        try {
-            olivia.updateWeight(25.00);
-        } catch (IllegalArgumentException exception) {
-            System.out.println(exception.getMessage());
-        }
+        PetService petService = new PetService();
 
-        try{
-            List<Pet> matchingPets = findByVaccinationStatus(null, VaccinationStatus.UNKNOWN);
+        try {
+            List<Pet> matchingPets = petService.findByVaccinationStatus(pets, VaccinationStatus.UP_TO_DATE);
             if (matchingPets.isEmpty()) {
                 System.out.println("No pets match the requested vaccination status");
             } else {
@@ -28,25 +24,10 @@ public class Main {
                     System.out.println(pet.getName());
                 }
             }
-        }catch(IllegalArgumentException exception){
+        } catch (IllegalArgumentException exception) {
             System.out.println(exception.getMessage());
         }
-
-
     }
 
-    private static List<Pet> findByVaccinationStatus(List<Pet> pets, VaccinationStatus status) {
-        if (pets == null || status == null) {
-            throw new IllegalArgumentException("Pets or status can't be null");
-        }
 
-        List<Pet> matchingPets = new ArrayList<>();
-
-        for (Pet pet : pets) {
-            if (pet.getVaccinationStatus() == status) {
-                matchingPets.add(pet);
-            }
-        }
-        return matchingPets;
-    }
 }

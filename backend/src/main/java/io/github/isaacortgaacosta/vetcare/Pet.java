@@ -1,3 +1,5 @@
+package io.github.isaacortgaacosta.vetcare;
+
 public class Pet {
     private String name;
     private double weightKg;
